@@ -1,18 +1,24 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -Iminilibx-linux -O3 -g
+CFLAGS = -Wall -Wextra -Werror -Iminilibx-linux -O3 -g -Ilibft
 LDFLAGS = -Lminilibx-linux -lmlx -lXext -lX11 -lm
 
-SRCS = main.c parsing.c  raycasting.c free_all.c keypress.c init.c raycasting_draw.c
+SRCS = main.c parsing.c  raycasting.c free_all.c keypress.c init.c raycasting_draw.c textures_init.c move.c rotate.c
 
 OBJS = $(SRCS:.c=.o)
 
 NAME = cub3d
+LIBFT_DIR = libft
+LIBFT = $(LIBFT_DIR)/libft.a
+CFLAGS += -I$(LIBFT_DIR)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
+
+$(NAME): $(OBJS) $(LIBFT)
 	@make -C minilibx-linux
-	@$(CC) $(OBJS) $(LDFLAGS) -o $(NAME)
+	@$(CC) $(OBJS) $(LIBFT) $(LDFLAGS) -o $(NAME)
 	@echo "cub3d compiled!"
 
 %.o: %.c

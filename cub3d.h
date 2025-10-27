@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/22 14:23:48 by rodantec          #+#    #+#             */
+/*   Updated: 2025/10/27 15:06:40 by rodantec         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CUB3D_H
 # define CUB3D_H
 
@@ -9,17 +21,20 @@
 # include <string.h>
 # include <math.h>
 
-# define WINDOW_WIDTH 1600
-# define WINDOW_HEIGHT 900
-# define ESC_KEY 65307
-# define KEY_S 115
-# define KEY_D 100
-# define KEY_Z 122
-# define KEY_Q 113
-# define KEY_LEFT 65361
-# define KEY_RIGHT 65363
-# define KEY_UP 65362
-# define KEY_DOWN 65364
+# define WINDOW_WIDTH	1600
+# define WINDOW_HEIGHT	900
+
+# define ESC_KEY		65307
+# define KEY_S			115
+# define KEY_D			100
+# define KEY_Z			122
+# define KEY_Q			113
+# define KEY_LEFT		65361
+# define KEY_RIGHT		65363
+# define KEY_UP			65362
+# define KEY_DOWN		65364
+#define MOVE_SPEED 0.05
+#define ROT_SPEED 0.045
 typedef struct s_map
 {
 	char	**grid;
@@ -27,13 +42,23 @@ typedef struct s_map
 	int		height;
 }	t_map;
 
+typedef struct s_texture_img
+{
+	void	*img;
+	char	*addr;
+	int		width;
+	int		height;
+	int		bits_per_pixel;
+	int		line_length;
+	int		endian;
+}	t_texture_img;
+
 typedef struct s_textures
 {
-	void	*north_img;
-	void	*south_img;
-	void	*west_img;
-	void	*east_img;
-	void	*door_img;
+	t_texture_img	north;
+	t_texture_img	south;
+	t_texture_img	west;
+	t_texture_img	east;
 }	t_textures;
 
 typedef struct s_keys
@@ -78,12 +103,12 @@ typedef struct s_ray
 
 typedef struct s_draw_params
 {
-	int		x;
-	int		draw_start;
-	int		draw_end;
-	int		color;
+	int	x;
+	int	draw_start;
+	int	draw_end;
+	int	color;
+	int	tex_x;
 }	t_draw_params;
-
 
 typedef struct s_data
 {
@@ -96,24 +121,33 @@ typedef struct s_data
 	int			endian;
 	t_map		map;
 	t_textures	textures;
+	char		*north_path;
+	char		*south_path;
+	char		*west_path;
+	char		*east_path;
 	t_keys		keys;
 	t_player	player;
 	int			camera_changed;
 }	t_data;
 
-/* Fonctions pour la gestion */
+/*                               Gestion globale                              */
 void	free_all(t_data *data);
 int		handle_key_press(int keysym, t_data *data);
-int		handle_close(t_data *data);
 int		handle_key_release(int keysym, t_data *data);
+int		handle_close(t_data *data);
 void	render_3d_view(t_data *data);
-int	load_map(const char *filename, t_data *data);
+int		load_map(const char *filename, t_data *data);
 void	init_player(t_player *player);
+int		init_textures(t_data *data);
 
-/*raycasting*/
-void	calc_perp_wall_dist(t_ray *ray, t_data *data);
-void	perform_dda(t_ray *ray, t_data *data);
-void	calc_step_and_side_dist(t_ray *ray, t_data *data);
+/*                                 Raycasting                                 */
 void	init_ray(t_ray *ray, t_data *data, int x);
+void	calc_step_and_side_dist(t_ray *ray, t_data *data);
+void	perform_dda(t_ray *ray, t_data *data);
+void	calc_perp_wall_dist(t_ray *ray, t_data *data);
 void	put_pixel_to_image(t_data *data, int x, int y, int color);
+
+/*moves*/
+int	game_loop(t_data *data);
+void	rotate_player(t_data *data);
 #endif

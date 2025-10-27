@@ -1,17 +1,17 @@
-NO ./textures/north_wall.xpm
-SO ./textures/south_wall.xpm
-WE ./textures/west_wall.xpm
-EA ./textures/east_wall.xpm
+NO ./textures/rodebacq.xpm
+SO ./textures/rodantec.xpm
+WE ./textures/rodantec.xpm
+EA ./textures/rodebacq.xpm
 
 F 139,69,19
 C 25,25,112
 
 1111111111
 1000000001
-1000100001
-1000100001
+1000000001
+1000000001
 1000N00001
-1000100001
-1000100001
+1000000001
+1000000001
 1000000001
 1111111111
