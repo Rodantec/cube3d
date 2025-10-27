@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 13:33:12 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/23 13:33:13 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:04:04 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,15 @@
 
 static int	load_texture(t_data *data, t_texture_img *tex, char *path)
 {
-	tex->img = mlx_xpm_file_to_image(data->mlx_ptr, path, &tex->width, &tex->height);
+	tex->img = mlx_xpm_file_to_image(data->mlx_ptr, path,
+			&tex->width, &tex->height);
 	if (!tex->img)
 	{
 		printf("Error: failed to load texture: %s\n", path);
 		return (1);
 	}
-	tex->addr = mlx_get_data_addr(tex->img, &tex->bits_per_pixel, &tex->line_length, &tex->endian);
+	tex->addr = mlx_get_data_addr(tex->img, &tex->bits_per_pixel,
+			&tex->line_length, &tex->endian);
 	if (!tex->addr)
 	{
 		printf("Error: failed to get texture data: %s\n", path);

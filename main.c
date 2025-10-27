@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:06:45 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/27 16:01:30 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:05:38 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,7 @@ int	init_mlx(t_data *data)
 {
 	data->mlx_ptr = mlx_init();
 	if (!data->mlx_ptr)
-	{
-		printf("Error initializing MiniLibX\n");
-		return (1);
-	}
+		return (printf("Error initializing MiniLibX\n"), 1);
 	data->win_ptr = mlx_new_window(data->mlx_ptr, WINDOW_WIDTH,
 			WINDOW_HEIGHT, "cub3d");
 	if (!data->win_ptr)
@@ -58,12 +55,11 @@ int	main(int argc, char **argv)
 	if (init_mlx(&data))
 		return (1);
 	if (load_map(argv[1], &data) == -1)
-		return(printf("Error: failed to load map\n"), 1);
+		return (printf("Error: failed to load map\n"), 1);
 	if (init_textures(&data))
 	{
 		printf("Error: failed to load textures\n");
-		free_all(&data);
-		return (1);
+		return (free_all(&data), 1);
 	}
 	init_player(&data.player);
 	render_3d_view(&data);
