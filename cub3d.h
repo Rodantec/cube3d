@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:23:48 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/27 16:00:47 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:14:44 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,5 +153,11 @@ void	put_pixel_to_image(t_data *data, int x, int y, int color);
 int		game_loop(t_data *data);
 void	move_player(t_data *data);
 void	rotate_player(t_data *data);
-
+/*draw_wall*/
+void	draw_wall_line(t_data *data, t_draw_params *p,
+			t_ray *ray, t_texture_img *tex);
+t_texture_img	*choose_texture(t_data *data, t_ray *ray);
+void	calc_texture_x(t_data *data, t_texture_img *tex,
+			t_ray *ray, t_draw_params *p);
+void	draw_wall(t_data *data, t_draw_params *p, t_ray *ray);
 #endif
