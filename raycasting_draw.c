@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 12:33:50 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/23 13:36:17 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:02:31 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,13 +48,13 @@ static t_texture_img	*choose_texture(t_data *data, t_ray *ray)
 static void	draw_wall_line(t_data *data, t_draw_params *p,
 			t_ray *ray, t_texture_img *tex)
 {
-	(void)ray;
-	int		y;
-	int		d;
-	int		tex_y;
-	int		line_h;
-	int		color;
+	int	y;
+	int	d;
+	int	tex_y;
+	int	line_h;
+	int	color;
 
+	(void)ray;
 	y = p->draw_start;
 	line_h = p->draw_end - p->draw_start + 1;
 	while (y <= p->draw_end)
@@ -71,7 +71,8 @@ static void	draw_wall_line(t_data *data, t_draw_params *p,
 	}
 }
 
-static void	calc_texture_x(t_data *data, t_texture_img *tex, t_ray *ray, t_draw_params *p)
+static void	calc_texture_x(t_data *data, t_texture_img *tex,
+			t_ray *ray, t_draw_params *p)
 {
 	double	wall_x;
 
@@ -137,6 +138,6 @@ void	render_3d_view(t_data *data)
 		draw_vertical_line(data, x, &ray);
 		x++;
 	}
-	mlx_put_image_to_window(data->mlx_ptr, data->win_ptr,
-		data->img_ptr, 0, 0);
+	mlx_put_image_to_window(data->mlx_ptr,
+		data->win_ptr, data->img_ptr, 0, 0);
 }

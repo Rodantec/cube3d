@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:23:48 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/27 15:06:40 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:00:47 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,10 @@
 # define KEY_RIGHT		65363
 # define KEY_UP			65362
 # define KEY_DOWN		65364
-#define MOVE_SPEED 0.05
-#define ROT_SPEED 0.045
+
+# define MOVE_SPEED		0.05
+# define ROT_SPEED		0.045
+
 typedef struct s_map
 {
 	char	**grid;
@@ -130,7 +132,7 @@ typedef struct s_data
 	int			camera_changed;
 }	t_data;
 
-/*                               Gestion globale                              */
+/*all*/
 void	free_all(t_data *data);
 int		handle_key_press(int keysym, t_data *data);
 int		handle_key_release(int keysym, t_data *data);
@@ -140,14 +142,16 @@ int		load_map(const char *filename, t_data *data);
 void	init_player(t_player *player);
 int		init_textures(t_data *data);
 
-/*                                 Raycasting                                 */
+/* raycasting*/
 void	init_ray(t_ray *ray, t_data *data, int x);
 void	calc_step_and_side_dist(t_ray *ray, t_data *data);
 void	perform_dda(t_ray *ray, t_data *data);
 void	calc_perp_wall_dist(t_ray *ray, t_data *data);
 void	put_pixel_to_image(t_data *data, int x, int y, int color);
 
-/*moves*/
-int	game_loop(t_data *data);
+/*move*/
+int		game_loop(t_data *data);
+void	move_player(t_data *data);
 void	rotate_player(t_data *data);
+
 #endif

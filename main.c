@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:06:45 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/27 13:31:15 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:01:30 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,7 @@ int	main(int argc, char **argv)
 	if (init_mlx(&data))
 		return (1);
 	if (load_map(argv[1], &data) == -1)
-	{
-		printf("Error: failed to load map\n");
-		return (1);
-	}
+		return(printf("Error: failed to load map\n"), 1);
 	if (init_textures(&data))
 	{
 		printf("Error: failed to load textures\n");
