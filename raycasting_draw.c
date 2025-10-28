@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 12:33:50 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/27 16:13:45 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/28 12:09:18 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static void	draw_ceil_and_floor(t_data *data, int x, t_draw_params *p)
 		put_pixel_to_image(data, x, y++, 0x228B22);
 }
 
-static int	get_texture_color(t_texture_img *tex, int x, int y)
+int	get_texture_color(t_texture_img *tex, int x, int y)
 {
 	char	*pixel;
 

@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 12:00:00 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/23 13:39:19 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/28 12:16:29 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,14 +89,14 @@ int	load_map(const char *filename, t_data *data)
 		line = get_next_line_simple(fd);
 		if (!line)
 			break ;
-		if (strncmp(line, "NO ", 3) == 0)
-			data->north_path = strdup(line + 3);
-		else if (strncmp(line, "SO ", 3) == 0)
-			data->south_path = strdup(line + 3);
-		else if (strncmp(line, "WE ", 3) == 0)
-			data->west_path = strdup(line + 3);
-		else if (strncmp(line, "EA ", 3) == 0)
-			data->east_path = strdup(line + 3);
+		if (ft_strncmp(line, "NO ", 3) == 0)
+			data->north_path = ft_strdup(line + 3);
+		else if (ft_strncmp(line, "SO ", 3) == 0)
+			data->south_path = ft_strdup(line + 3);
+		else if (ft_strncmp(line, "WE ", 3) == 0)
+			data->west_path = ft_strdup(line + 3);
+		else if (ft_strncmp(line, "EA ", 3) == 0)
+			data->east_path = ft_strdup(line + 3);
 		else if (line[0] == '\0')
 			free(line);
 		else
@@ -106,7 +106,7 @@ int	load_map(const char *filename, t_data *data)
 				close(fd);
 				return (-1);
 			}
-			len = (int)strlen(line);
+			len = (int)ft_strlen(line);
 			if (len > data->map.width)
 				data->map.width = len;
 		}
