@@ -6,11 +6,12 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 16:09:38 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/27 16:09:49 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:44:52 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
 
 t_texture_img	*choose_texture(t_data *data, t_ray *ray)
 {

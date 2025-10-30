@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:25:11 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/24 14:49:31 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/30 08:54:40 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,13 @@ int	handle_key_press(int keysym, t_data *data)
 {
 	if (keysym == ESC_KEY)
 		handle_close(data);
-	else if (keysym == KEY_Z)
+	else if (keysym == KEY_W)
 		data->keys.w_pressed = 1;
 	else if (keysym == KEY_S)
 		data->keys.s_pressed = 1;
-	else if (keysym == KEY_D)
+	else if (keysym == KEY_A)
 		data->keys.a_pressed = 1;
-	else if (keysym == KEY_Q)
+	else if (keysym == KEY_D)
 		data->keys.d_pressed = 1;
 	else if (keysym == KEY_LEFT)
 		data->keys.left_pressed = 1;
@@ -33,13 +33,13 @@ int	handle_key_press(int keysym, t_data *data)
 
 int	handle_key_release(int keysym, t_data *data)
 {
-	if (keysym == KEY_Z)
+	if (keysym == KEY_W)
 		data->keys.w_pressed = 0;
 	else if (keysym == KEY_S)
 		data->keys.s_pressed = 0;
-	else if (keysym == KEY_D)
+	else if (keysym == KEY_A)
 		data->keys.a_pressed = 0;
-	else if (keysym == KEY_Q)
+	else if (keysym == KEY_D)
 		data->keys.d_pressed = 0;
 	else if (keysym == KEY_LEFT)
 		data->keys.left_pressed = 0;

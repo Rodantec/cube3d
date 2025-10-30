@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:59:23 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/22 12:34:41 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:44:33 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,21 +25,20 @@ void	put_pixel_to_image(t_data *data, int x, int y, int color)
 
 void	init_ray(t_ray *ray, t_data *data, int x)
 {
-	ray->camera_x = 2 * x / (double)WINDOW_WIDTH - 1;
-	ray->ray_dir_x = data->player.dir_x + data->player.plane_x * ray->camera_x;
-	ray->ray_dir_y = data->player.dir_y + data->player.plane_y * ray->camera_x;
+	double	camera_x;
+
+	camera_x = 2 * x / (double)WINDOW_WIDTH - 1;
+	ray->camera_x = camera_x;
+	ray->ray_dir_x = data->player.dir_x + data->player.plane_x * camera_x;
+	ray->ray_dir_y = data->player.dir_y + data->player.plane_y * camera_x;
 	ray->map_x = (int)data->player.x;
 	ray->map_y = (int)data->player.y;
-	if (ray->ray_dir_x == 0)
-		ray->delta_dist_x = 1e30;
-	else
-		ray->delta_dist_x = fabs(1 / ray->ray_dir_x);
-	if (ray->ray_dir_y == 0)
-		ray->delta_dist_y = 1e30;
-	else
-		ray->delta_dist_y = fabs(1 / ray->ray_dir_y);
+	ray->delta_dist_x = fabs(1 / ray->ray_dir_x);
+	ray->delta_dist_y = fabs(1 / ray->ray_dir_y);
 	ray->hit = 0;
+
 }
+
 
 void	calc_step_and_side_dist(t_ray *ray, t_data *data)
 {
@@ -115,3 +114,4 @@ void	calc_perp_wall_dist(t_ray *ray, t_data *data)
 					+ (1 - ray->step_y) / 2) / ray->ray_dir_y;
 	}
 }
+
