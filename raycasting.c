@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:00:31 by rodantec          #+#    #+#             */
-/*   Updated: 2025/11/05 10:00:40 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:30:12 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,19 +23,26 @@ void	put_pixel_to_image(t_data *data, int x, int y, int color)
 	*(unsigned int *)dst = color;
 }
 
-void	init_ray(t_ray *ray, t_data *data, int x)
+void	init_ray(t_ray *ray)
 {
-	double	camera_x;
-
-	camera_x = 2 * x / (double)WINDOW_WIDTH - 1;
-	ray->camera_x = camera_x;
-	ray->ray_dir_x = data->player.dir_x + data->player.plane_x * camera_x;
-	ray->ray_dir_y = data->player.dir_y + data->player.plane_y * camera_x;
-	ray->map_x = (int)data->player.x;
-	ray->map_y = (int)data->player.y;
-	ray->delta_dist_x = fabs(1 / ray->ray_dir_x);
-	ray->delta_dist_y = fabs(1 / ray->ray_dir_y);
+	ray->camera_x = 0;
+	ray->ray_dir_x = 0;
+	ray->ray_dir_y = 0;
+	ray->map_x = 0;
+	ray->map_y = 0;
+	ray->step_x = 0;
+	ray->step_y = 0;
+	ray->side_dist_x = 0;
+	ray->side_dist_y = 0;
+	ray->delta_dist_x = 0;
+	ray->delta_dist_y = 0;
+	ray->perp_wall_dist = 0;
+	ray->wall_x = 0;
+	ray->side = 0;
 	ray->hit = 0;
+	ray->line_height = 0;
+	ray->draw_start = 0;
+	ray->draw_end = 0;
 }
 
 void	calc_step_and_side_dist(t_ray *ray, t_data *data)
@@ -80,16 +87,16 @@ void	perform_dda(t_ray *ray, t_data *data)
 			ray->map_y += ray->step_y;
 			ray->side = 1;
 		}
-		if (ray->map_x < 0 || ray->map_x >= data->map.width
-			|| ray->map_y < 0 || ray->map_y >= data->map.height)
-		{
-			ray->map_x -= ray->step_x;
-			ray->map_y -= ray->step_y;
-			ray->hit = 1;
-			break ;
-		}
-		if (data->map.grid[ray->map_y][ray->map_x] == '1')
-			ray->hit = 1;
+	if (ray->map_x < 0 || ray->map_x >= data->map.width
+		|| ray->map_y < 0 || ray->map_y >= data->map.height)
+	{
+		ray->map_x -= ray->step_x;
+		ray->map_y -= ray->step_y;
+		ray->hit = 1;
+		break ;
+	}
+	if (data->map.grid[ray->map_y][ray->map_x] > '0')
+		ray->hit = 1;
 	}
 }
 

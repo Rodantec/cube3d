@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 09:59:55 by rodantec          #+#    #+#             */
-/*   Updated: 2025/11/05 10:01:01 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:30:18 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,8 @@ int	main(int argc, char **argv)
 		printf("Error: failed to load textures\n");
 		return (free_all(&data), 1);
 	}
-	render_3d_view(&data);
+	data.texture_pixels = NULL;
+	render_images(&data);
 	mlx_loop_hook(data.mlx_ptr, game_loop, &data);
 	mlx_hook(data.win_ptr, 2, 1L << 0, handle_key_press, &data);
 	mlx_hook(data.win_ptr, 3, 1L << 1, handle_key_release, &data);

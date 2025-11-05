@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 15:11:33 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/27 15:11:38 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:30:17 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ static void	apply_rotation(t_data *data, double angle)
 		- data->player.plane_y * sin(angle);
 	data->player.plane_y = old_plane_x * sin(angle)
 		+ data->player.plane_y * cos(angle);
+	data->player.has_moved = 1;
 }
 
 void	rotate_player(t_data *data)

@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 09:54:41 by rodantec          #+#    #+#             */
-/*   Updated: 2025/11/05 09:57:36 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:30:16 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@
 # include <string.h>
 # include <math.h>
 
-# define WINDOW_WIDTH       2000
-# define WINDOW_HEIGHT      1200
+# define WINDOW_WIDTH       1200
+# define WINDOW_HEIGHT      800
 
 # define ESC_KEY            65307
 # define KEY_W              119
@@ -33,9 +33,9 @@
 # define KEY_LEFT           65363
 # define KEY_RIGHT          65361
 
-# define MOVE_SPEED         0.05
-# define ROT_SPEED          0.045
-# define COLLISION_MARGIN   0.3
+# define MOVE_SPEED         0.03
+# define ROT_SPEED          0.03
+# define COLLISION_MARGIN   0.2
 
 # define SUCCESS            0
 # define FAILURE            1
@@ -50,7 +50,7 @@ typedef struct s_map
 typedef struct s_texture_img
 {
 	void	*img;
-	char	*addr;
+	int		*addr;
 	int		width;
 	int		height;
 	int		bits_per_pixel;
@@ -80,12 +80,17 @@ typedef struct s_keys
 
 typedef struct s_player
 {
+	char	dir;
 	double	x;
 	double	y;
 	double	dir_x;
 	double	dir_y;
 	double	plane_x;
 	double	plane_y;
+	int		has_moved;
+	int		move_x;
+	int		move_y;
+	int		rotate;
 }	t_player;
 
 typedef struct s_ray
@@ -128,6 +133,8 @@ typedef struct s_data
 	int			bits_per_pixel;
 	int			line_length;
 	int			endian;
+	int			win_width;
+	int			win_height;
 	t_map		map;
 	t_textures	textures;
 	char		*north_path;
@@ -138,9 +145,8 @@ typedef struct s_data
 	int			ceiling_color;
 	t_keys		keys;
 	t_player	player;
-	int			camera_changed;
-	int			win_width;
-	int			win_height;
+	t_ray		ray;
+	int			**texture_pixels;
 }	t_data;
 
 /* all */
@@ -155,13 +161,20 @@ int		init_textures(t_data *data);
 char	*ft_strncpy(char *dest, const char *src, size_t n);
 
 /* raycasting */
-void	init_ray(t_ray *ray, t_data *data, int x);
+void	init_ray(t_ray *ray);
 void	calc_step_and_side_dist(t_ray *ray, t_data *data);
 void	perform_dda(t_ray *ray, t_data *data);
 void	calc_perp_wall_dist(t_ray *ray, t_data *data);
-void	calc_line_height(t_ray *ray);
 void	put_pixel_to_image(t_data *data, int x, int y, int color);
 int		raycasting(t_data *data);
+
+/* render */
+void	render_images(t_data *data);
+int		render(t_data *data);
+
+/* texture_buffer */
+void	init_texture_pixels(t_data *data);
+void	free_texture_pixels(t_data *data);
 
 /* move */
 int		game_loop(t_data *data);

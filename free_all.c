@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:30:00 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/23 13:12:14 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:30:19 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ void	free_map(t_map *map)
 
 void	free_all(t_data *data)
 {
+	free_texture_pixels(data);
 	free_textures(data);
 	free_map(&data->map);
 	if (data->mlx_ptr && data->win_ptr)

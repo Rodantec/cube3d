@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 09:58:30 by rodantec          #+#    #+#             */
-/*   Updated: 2025/11/05 09:58:37 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:30:17 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,15 @@ static void	try_move(t_data *data, double move_x, double move_y)
 	else
 		grid_y = (int)(new_y - COLLISION_MARGIN);
 	if (data->map.grid[(int)(data->player.y)][grid_x] != '1')
+	{
 		data->player.x = new_x;
+		data->player.has_moved = 1;
+	}
 	if (data->map.grid[grid_y][(int)(data->player.x)] != '1')
+	{
 		data->player.y = new_y;
+		data->player.has_moved = 1;
+	}
 }
 
 static void	move_forward_backward(t_data *data)
@@ -69,18 +75,8 @@ void	move_player(t_data *data)
 	move_left_right(data);
 }
 
-int	handle_redraw(t_data *data)
-{
-	render_3d_view(data);
-	mlx_put_image_to_window(data->mlx_ptr,
-		data->win_ptr, data->img_ptr, 0, 0);
-	return (0);
-}
-
 int	game_loop(t_data *data)
 {
-	move_player(data);
-	rotate_player(data);
-	handle_redraw(data);
+	render(data);
 	return (0);
 }
