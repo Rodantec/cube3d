@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 10:59:23 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/30 11:44:33 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 09:29:01 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ void	init_ray(t_ray *ray, t_data *data, int x)
 	ray->delta_dist_x = fabs(1 / ray->ray_dir_x);
 	ray->delta_dist_y = fabs(1 / ray->ray_dir_y);
 	ray->hit = 0;
-
 }
 
 
@@ -97,21 +96,9 @@ void	perform_dda(t_ray *ray, t_data *data)
 
 void	calc_perp_wall_dist(t_ray *ray, t_data *data)
 {
+	(void)data;
 	if (ray->side == 0)
-	{
-		if (ray->ray_dir_x == 0)
-			ray->perp_wall_dist = 1e30;
-		else
-			ray->perp_wall_dist = (ray->map_x - data->player.x
-					+ (1 - ray->step_x) / 2) / ray->ray_dir_x;
-	}
+		ray->perp_wall_dist = (ray->side_dist_x - ray->delta_dist_x);
 	else
-	{
-		if (ray->ray_dir_y == 0)
-			ray->perp_wall_dist = 1e30;
-		else
-			ray->perp_wall_dist = (ray->map_y - data->player.y
-					+ (1 - ray->step_y) / 2) / ray->ray_dir_y;
-	}
+		ray->perp_wall_dist = (ray->side_dist_y - ray->delta_dist_y);
 }
-

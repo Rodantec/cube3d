@@ -6,7 +6,7 @@
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 16:09:38 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/30 11:44:52 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 09:26:43 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@ t_texture_img	*choose_texture(t_data *data, t_ray *ray)
 {
 	if (ray->side == 0)
 	{
-		if (ray->ray_dir_x > 0)
+		if (ray->ray_dir_x < 0)
 			return (&data->textures.west);
 		return (&data->textures.east);
 	}
 	if (ray->ray_dir_y > 0)
-		return (&data->textures.north);
-	return (&data->textures.south);
+		return (&data->textures.south);
+	return (&data->textures.north);
 }
 
 void	draw_wall_line(t_data *data, t_draw_params *p,
@@ -63,8 +63,8 @@ void	calc_texture_x(t_data *data, t_texture_img *tex,
 		wall_x = data->player.x + ray->perp_wall_dist * ray->ray_dir_x;
 	wall_x -= floor(wall_x);
 	p->tex_x = (int)(wall_x * (double)tex->width);
-	if ((ray->side == 0 && ray->ray_dir_x > 0)
-		|| (ray->side == 1 && ray->ray_dir_y < 0))
+	if ((ray->side == 0 && ray->ray_dir_x < 0)
+		|| (ray->side == 1 && ray->ray_dir_y > 0))
 		p->tex_x = tex->width - p->tex_x - 1;
 }
 
