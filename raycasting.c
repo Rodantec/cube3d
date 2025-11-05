@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/22 10:59:23 by rodantec          #+#    #+#             */
-/*   Updated: 2025/11/05 09:29:01 by rodantec         ###   ########.fr       */
+/*   Created: 2025/11/05 10:00:31 by rodantec          #+#    #+#             */
+/*   Updated: 2025/11/05 10:00:40 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ void	init_ray(t_ray *ray, t_data *data, int x)
 	ray->delta_dist_y = fabs(1 / ray->ray_dir_y);
 	ray->hit = 0;
 }
-
 
 void	calc_step_and_side_dist(t_ray *ray, t_data *data)
 {

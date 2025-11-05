@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/22 10:06:45 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/27 16:05:38 by rodantec         ###   ########.fr       */
+/*   Created: 2025/11/05 09:59:55 by rodantec          #+#    #+#             */
+/*   Updated: 2025/11/05 10:01:01 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,12 +56,13 @@ int	main(int argc, char **argv)
 		return (1);
 	if (load_map(argv[1], &data) == -1)
 		return (printf("Error: failed to load map\n"), 1);
+	if (init_player(&data))
+		return (printf("Error: failed to initialize player\n"), 1);
 	if (init_textures(&data))
 	{
 		printf("Error: failed to load textures\n");
 		return (free_all(&data), 1);
 	}
-	init_player(&data.player);
 	render_3d_view(&data);
 	mlx_loop_hook(data.mlx_ptr, game_loop, &data);
 	mlx_hook(data.win_ptr, 2, 1L << 0, handle_key_press, &data);

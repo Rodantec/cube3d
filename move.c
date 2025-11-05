@@ -5,8 +5,20 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/05 09:58:30 by rodantec          #+#    #+#             */
+/*   Updated: 2025/11/05 09:58:37 by rodantec         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   move.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 13:23:58 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/30 11:44:21 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 by rodantec                 ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +26,25 @@
 
 static void	try_move(t_data *data, double move_x, double move_y)
 {
-    double	new_x = data->player.x + move_x * MOVE_SPEED;
-    double	new_y = data->player.y + move_y * MOVE_SPEED;
-    if (data->map.grid[(int)(data->player.y)][(int)(new_x + COLLISION_MARGIN * (move_x > 0 ? 1 : -1))] != '1')
-        data->player.x = new_x;
-    if (data->map.grid[(int)(new_y + COLLISION_MARGIN * (move_y > 0 ? 1 : -1))][(int)(data->player.x)] != '1')
-        data->player.y = new_y;
+	double	new_x;
+	double	new_y;
+	int		grid_x;
+	int		grid_y;
+
+	new_x = data->player.x + move_x * MOVE_SPEED;
+	new_y = data->player.y + move_y * MOVE_SPEED;
+	if (move_x > 0)
+		grid_x = (int)(new_x + COLLISION_MARGIN);
+	else
+		grid_x = (int)(new_x - COLLISION_MARGIN);
+	if (move_y > 0)
+		grid_y = (int)(new_y + COLLISION_MARGIN);
+	else
+		grid_y = (int)(new_y - COLLISION_MARGIN);
+	if (data->map.grid[(int)(data->player.y)][grid_x] != '1')
+		data->player.x = new_x;
+	if (data->map.grid[grid_y][(int)(data->player.x)] != '1')
+		data->player.y = new_y;
 }
 
 static void	move_forward_backward(t_data *data)
@@ -46,7 +71,6 @@ void	move_player(t_data *data)
 
 int	handle_redraw(t_data *data)
 {
-	
 	render_3d_view(data);
 	mlx_put_image_to_window(data->mlx_ptr,
 		data->win_ptr, data->img_ptr, 0, 0);

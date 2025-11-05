@@ -5,8 +5,20 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/05 09:58:55 by rodantec          #+#    #+#             */
+/*   Updated: 2025/11/05 09:59:00 by rodantec         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   raycasting_draw.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 12:33:50 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/30 10:57:57 by rodantec         ###   ########.fr       */
+/*   Updated: 2025/11/05 by rodantec                 ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,16 +30,18 @@ static void	draw_ceil_and_floor(t_data *data, int x, t_draw_params *p)
 
 	y = 0;
 	while (y < p->draw_start)
-		put_pixel_to_image(data, x, y++, 0x87CEEB);
+		put_pixel_to_image(data, x, y++, data->ceiling_color);
 	y = p->draw_end + 1;
 	while (y < WINDOW_HEIGHT)
-		put_pixel_to_image(data, x, y++, 0x228B22);
+		put_pixel_to_image(data, x, y++, data->floor_color);
 }
 
 int	get_texture_color(t_texture_img *tex, int x, int y)
 {
 	char	*pixel;
 
+	if (x < 0 || x >= tex->width || y < 0 || y >= tex->height)
+		return (0);
 	pixel = tex->addr + y * tex->line_length + x * (tex->bits_per_pixel / 8);
 	return (*(unsigned int *)pixel);
 }

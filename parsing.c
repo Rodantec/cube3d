@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: rodantec <rodantec@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/22 12:00:00 by rodantec          #+#    #+#             */
-/*   Updated: 2025/10/28 12:16:29 by rodantec         ###   ########.fr       */
+/*   Created: 2025/11/05 09:59:09 by rodantec          #+#    #+#             */
+/*   Updated: 2025/11/05 09:59:25 by rodantec         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,51 @@ static char	*get_next_line_simple(int fd)
 	return (line);
 }
 
+static int	parse_rgb(char *str, int *r, int *g, int *b)
+{
+	char	*comma1;
+	char	*comma2;
+
+	comma1 = ft_strchr(str, ',');
+	if (!comma1)
+		return (-1);
+	*comma1 = '\0';
+	comma2 = ft_strchr(comma1 + 1, ',');
+	if (!comma2)
+		return (*comma1 = ',', -1);
+	*comma2 = '\0';
+	*r = ft_atoi(str);
+	*g = ft_atoi(comma1 + 1);
+	*b = ft_atoi(comma2 + 1);
+	*comma1 = ',';
+	*comma2 = ',';
+	if (*r < 0 || *r > 255 || *g < 0 || *g > 255 || *b < 0 || *b > 255)
+		return (-1);
+	return (0);
+}
+
+static int	parse_color(char *line, t_data *data, char type)
+{
+	int		r;
+	int		g;
+	int		b;
+	char	*color_str;
+
+	color_str = line + 2;
+	while (*color_str == ' ')
+		color_str++;
+	if (parse_rgb(color_str, &r, &g, &b) == -1)
+	{
+		printf("Error: Invalid RGB color format\n");
+		return (-1);
+	}
+	if (type == 'F')
+		data->floor_color = (r << 16) | (g << 8) | b;
+	else if (type == 'C')
+		data->ceiling_color = (r << 16) | (g << 8) | b;
+	return (0);
+}
+
 static int	append_line(char ***grid, int *height, char *line)
 {
 	char	**new_grid;
@@ -72,6 +117,24 @@ static int	append_line(char ***grid, int *height, char *line)
 	return (0);
 }
 
+static char	*trim_path(char *path)
+{
+	char	*trimmed;
+	int		len;
+
+	while (*path == ' ')
+		path++;
+	len = ft_strlen(path);
+	while (len > 0 && (path[len - 1] == ' ' || path[len - 1] == '\n'))
+		len--;
+	trimmed = malloc(len + 1);
+	if (!trimmed)
+		return (NULL);
+	ft_strncpy(trimmed, path, len);
+	trimmed[len] = '\0';
+	return (trimmed);
+}
+
 int	load_map(const char *filename, t_data *data)
 {
 	int		fd;
@@ -84,19 +147,41 @@ int	load_map(const char *filename, t_data *data)
 	data->map.grid = NULL;
 	data->map.height = 0;
 	data->map.width = 0;
+	data->ceiling_color = 0x87CEEB;
+	data->floor_color = 0x228B22;
 	while (1)
 	{
 		line = get_next_line_simple(fd);
 		if (!line)
 			break ;
 		if (ft_strncmp(line, "NO ", 3) == 0)
-			data->north_path = ft_strdup(line + 3);
+			data->north_path = trim_path(line + 3);
 		else if (ft_strncmp(line, "SO ", 3) == 0)
-			data->south_path = ft_strdup(line + 3);
+			data->south_path = trim_path(line + 3);
 		else if (ft_strncmp(line, "WE ", 3) == 0)
-			data->west_path = ft_strdup(line + 3);
+			data->west_path = trim_path(line + 3);
 		else if (ft_strncmp(line, "EA ", 3) == 0)
-			data->east_path = ft_strdup(line + 3);
+			data->east_path = trim_path(line + 3);
+		else if (ft_strncmp(line, "F ", 2) == 0)
+		{
+			if (parse_color(line, data, 'F') == -1)
+			{
+				free(line);
+				close(fd);
+				return (-1);
+			}
+			free(line);
+		}
+		else if (ft_strncmp(line, "C ", 2) == 0)
+		{
+			if (parse_color(line, data, 'C') == -1)
+			{
+				free(line);
+				close(fd);
+				return (-1);
+			}
+			free(line);
+		}
 		else if (line[0] == '\0')
 			free(line);
 		else
